@@ -1,0 +1,733 @@
+:root {
+  --fit-cyan: #00BFE9;
+  --fit-dark: #0F172A;
+  --fit-gray: #E6EAF0;
+}
+
+body {
+  font-family: "Tajawal", sans-serif;
+  margin: 0;
+  color: var(--fit-dark);
+}
+
+/* Navbar */
+.navbar-fit {
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  padding: 10px 0;
+}
+
+.brand-logo {
+  height: 70px;
+  display: block;
+  margin-right: 110px;
+}
+.brand-logo-sm {
+  height: 40px;
+}
+
+/* Links */
+.navbar-fit .nav-link {
+  color: var(--fit-dark);
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+  margin-left: 55px;
+}
+
+.navbar-fit .nav-link:hover,
+.navbar-fit .nav-link.active {
+  color: var(--fit-cyan);
+}
+
+.navbar-fit .nav-link.active::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: var(--fit-cyan);
+  bottom: -4px;
+  left: 0;
+  border-radius: 2px;
+}
+
+/* Join button */
+.btn-join {
+  background: var(--fit-cyan);
+  color: #fff !important;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-weight: 700;
+  border: none;
+  transition: 0.3s ease;
+}
+
+.btn-join:hover {
+  background: #0ab1d3;
+  transform: translateY(-1px);
+}
+
+/* Offcanvas */
+.offcanvas {
+  border-left: 1px solid var(--fit-gray);
+}
+
+.offcanvas .nav-link {
+  font-weight: 600;
+  color: var(--fit-dark);
+}
+
+.offcanvas .nav-link:hover {
+  color: var(--fit-cyan);
+}
+
+
+
+
+
+/* Section 1 */
+
+
+/* ===============================
+   Section الفيديو (Hero)
+================================*/
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* يغطي كامل الشاشة */
+  overflow: hidden;
+}
+
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* يجعل الفيديو يغطي المساحة */
+  z-index: 1;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 15, 30, 0.5); /* شفافية غامقة فوق الفيديو */
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 20px;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  color: #E0E0E0;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+}
+
+
+/* ========= Animations: Fade + Slide Up ========= */
+.reveal{
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity .7s ease,
+    transform .7s ease;
+  will-change: opacity, transform;
+}
+
+body.loaded .reveal{
+  opacity: 1;
+  transform: none;
+}
+
+.reveal.d1{ transition-delay: .1s; }
+.reveal.d2{ transition-delay: .25s; }
+.reveal.d3{ transition-delay: .4s; }
+
+@media (prefers-reduced-motion: reduce){
+  .reveal, body.loaded .reveal{
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ========= Smart Video Cropping ========= */
+.background-video{
+  object-fit: cover;
+  object-position: center;      
+}
+
+@media (max-width: 992px){
+  .background-video{
+    object-position: center 35%;
+  }
+}
+
+@media (max-width: 576px){
+  .background-video{
+    object-position: center 25%;
+  }
+}
+
+
+
+
+
+/* ======= Section 2 ======*/
+
+:root {
+  --fit-cyan: #00BFE9;
+  --fit-dark: #0F172A;
+  --fit-muted: #6B7280;
+  --fit-gray: #F9FAFB;
+  --bg:#F8FAFC;
+}
+
+
+.services-section{
+  /* background: var(--bg); */
+  position: relative;
+  background-color: #F8FAFC; /* خلفية أساسية فاتحة */
+  overflow: hidden;
+}
+
+
+.services-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("img/Logo.jpg"); /* حط نسخة شفافة من شعار النادي */
+  background-repeat: repeat;
+  background-size: 120px; /* حجم الشعار */
+  opacity: 0.04; /* شفافية ضعيفة حتى ما تشتت */
+  z-index: 0;
+}
+
+
+/* نخلي محتوى السيكشن فوق الـ pattern */
+.services-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+/* عنوان القسم */
+#services h2 {
+  color: var(--fit-dark);
+  font-weight: 800;
+  font-size: 2.3rem;
+}
+#services p {
+  color: var(--fit-muted);
+}
+
+/* البطاقة العامة */
+/* أساس البطاقة (كما هو عندك) */
+.service-card {
+    border: 2px solid var(--ring);
+
+  position: relative;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 380px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+  transition: transform .4s ease, box-shadow .4s ease;
+  cursor: pointer;
+}
+
+/* المحتوى الداخلي */
+.card-inner{
+  position: relative;
+  z-index: 4;                 /* فوق كل شيء */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px 25px;
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+/* اللوقو والعناوين (استخدم نفس مقاساتك) */
+.svc-logo { width: 70px; margin-bottom: 18px; transition: transform .35s ease; }
+.svc-title { font-size: 1.25rem; font-weight: 700; color: #0F172A; margin-bottom: 10px; transition: color .35s ease; }
+.svc-desc  { font-size: 1rem; color: #6B7280; line-height: 1.8; transition: color .35s ease; }
+
+/* طبقة الصورة: نستخدم ::before كخلفية متحركة */
+.service-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: var(--bg) center/cover no-repeat;
+  z-index: 2;
+  opacity: 0;
+
+  /* بداية الأنيميشن: أعلى يمين (translate موجب في X وسالب في Y) */
+  transform: translate(25%, -25%) scale(1.08) rotate(0.001deg);
+  transition:
+    opacity .55s cubic-bezier(.2,.7,.2,1),
+    transform .7s cubic-bezier(.2,.75,.2,1);
+}
+
+/* تدرّج خفيف فوق الصورة (اختياري لإبراز الصورة لو كانت ساطعة) */
+.service-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index: 3;
+  background: linear-gradient(to top left, rgba(0,0,0,.45), rgba(0,0,0,.15));
+  opacity: 0;
+  transition: opacity .55s ease;
+}
+
+/* عند الهوفر: اخفِ كل المحتوى، وأظهر الصورة فقط مع حركة قطرية لليمين->اليسار */
+.service-card:hover .card-inner,
+.service-card.show-image .card-inner{
+  opacity: 0;
+  transform: scale(.98);
+}
+
+.service-card:hover::before,
+.service-card.show-image::before{
+  opacity: 1;
+  /* نهاية الأنيميشن: تتموضع الصورة مكانها الطبيعي */
+  transform: translate(0,0) scale(1) rotate(0.001deg);
+}
+
+.service-card:hover::after,
+.service-card.show-image::after{
+  opacity: 1;
+}
+
+/* لمسة حركة عامة للبطاقة */
+.service-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,191,233,0.25);
+}
+
+/* موبايل */
+@media (max-width: 768px){
+  .service-card{ height: 320px; }
+  .svc-logo{ width: 60px; }
+  .svc-title{ font-size: 1.1rem; }
+}
+
+
+
+
+/* للجوال: عند إضافة .show-image نعرض الصورة */
+.service-card.show-image .svc-content{ opacity:0; transform: translateY(8px); }
+.service-card.show-image .svc-image{ opacity:1; transform:scale(1); }
+
+
+
+
+
+
+/* =========== Section 3 ========== */
+
+:root{
+  --fit-cyan:#00BFE9;
+  --fit-dark:#0F172A;
+  --fit-muted:#6B7280;
+  --ring:#E6EAF0;
+}
+
+/* إزالة الحدود الجانبية بالكامل */
+.fullwidth-trainers{
+  
+  width: 99.59vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  overflow: hidden;
+  background: linear-gradient(135deg, #11b3d8c7 0%, #48bbd4b4 100%);
+}
+
+/* العنوان */
+#trainers h2{ color:var(--fit-dark); font-size:2.3rem; font-weight:800; }
+#trainers p{ color:var(--fit-muted); }
+
+/* الحاوية المتحركة */
+.marquee{
+  position: relative;
+  padding-block: 1rem;
+}
+
+/* المسار المتحرك */
+.marquee-track{
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  animation: scroll-left 20s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track{ animation-play-state: paused; }
+
+/* البطاقة */
+.trainer-card{
+  position: relative;          /* لتموضع زر الواتساب */
+  width: 340px;
+  height: 430px;
+  background: #fff;
+  border: 1px solid var(--ring);
+  border-radius: 22px;
+  overflow: visible;           /* مهم: عشان الزر يبرز خارج البطاقة */
+  box-shadow: 0 8px 25px rgba(0,0,0,0.09);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  cursor: pointer;
+  padding-bottom: 48px;        /* مساحة للزر أسفل النص */
+}
+.trainer-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 14px 34px rgba(0,191,233,.20);
+  border-color: rgba(0,191,233,.35);
+}
+
+/* صورة المدرب */
+.t-img{
+  height: 62%;
+  background: var(--img) center/cover no-repeat #ddd;
+  border: 1px solid var(--ring);
+  border-radius: 22px;
+}
+
+/* النص */
+.t-body{
+  height: 38%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 14px 16px;
+}
+.t-name{
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--fit-dark);
+}
+.t-desc{
+  margin: 0;
+  font-size: .98rem;
+  color: var(--fit-muted);
+  line-height: 1.7;
+}
+
+/* حركة اليمين إلى اليسار — نصف المسار (لأننا مكررين المجموعة مرة) */
+@keyframes scroll-left{
+  from{ transform: translateX(0); }
+  to  { transform: translateX(-50%); }
+}
+
+/* زر واتساب (دائرة خضراء بشعار رسمي) */
+.wa-wrap{
+  position: absolute;
+  left: 50%;
+  bottom: -28px;                         /* نصفه خارج البطاقة */
+  transform: translateX(-50%);
+  text-decoration: none;
+  z-index: 10;
+}
+.wa-circle{
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #fff;
+  box-shadow: 0 8px 20px rgba(37,211,102,.3);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.trainer-card:hover .wa-circle{
+  transform: scale(1.08);
+  box-shadow: 0 12px 28px rgba(37,211,102,.45);
+}
+
+/* تقليل الحركة */
+@media (prefers-reduced-motion: reduce){
+  .marquee-track{ animation: none !important; }
+}
+
+/* استجابة */
+@media (max-width: 992px){
+  .trainer-card{ width: 300px; height: 400px; }
+}
+@media (max-width: 576px){
+  .trainer-card{ width: 240px; height: 360px; }
+  .marquee-track{ gap: 16px; animation-duration: 24s; }
+}
+
+
+
+
+
+
+
+
+
+
+/* Section 4 */
+
+
+:root{
+  --fit-cyan:#00BFE9;
+  --fit-dark:#0F172A;
+  --fit-muted:#6B7280;
+  --ring:#E6EAF0;
+  --card:#ffffff;
+  --bg:#F8FAFC;
+}
+
+/* Section */
+.pricing-section{
+  /* background: var(--bg); */
+  position: relative;
+  background-color: #F8FAFC; /* خلفية أساسية فاتحة */
+  overflow: hidden;
+}
+
+/* إضافة الـ pattern */
+.pricing-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("img/Logo.jpg"); /* حط نسخة شفافة من شعار النادي */
+  background-repeat: repeat;
+  background-size: 120px; /* حجم الشعار */
+  opacity: 0.04; /* شفافية ضعيفة حتى ما تشتت */
+  z-index: 0;
+}
+
+/* نخلي محتوى السيكشن فوق الـ pattern */
+.pricing-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Toggle */
+.pricing-toggle{
+  background: #fff;
+  border: 1px solid var(--ring);
+  border-radius: 999px;
+  padding: 6px;
+  width: max-content;
+  display: flex;
+  gap: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.05);
+}
+.toggle-btn{
+  border: 0;
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--fit-dark);
+  cursor: pointer;
+}
+.toggle-btn.active{
+  background: var(--fit-cyan);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0,191,233,.35);
+}
+
+/* Cards */
+.price-card{
+  background: var(--card);
+  border: 1px solid var(--ring);
+  border-radius: 20px;
+  padding: 22px 18px;
+  box-shadow: 0 10px 26px rgba(0,0,0,.06);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.price-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0,191,233,.18);
+  border-color: rgba(0,191,233,.35);
+}
+.price-card.featured{
+  outline: 2px solid rgba(0,191,233,.45);
+}
+
+/* Header */
+.pc-head{
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;
+}
+.pc-duration{
+  font-weight:800; color:var(--fit-dark);
+}
+.pc-badge{
+  font-size:.8rem; padding:4px 10px; border-radius:999px; background:#EEF2FF; color:#334155;
+}
+.pc-badge.cyan{ background: rgba(0,191,233,.1); color:#0284C7; }
+
+/* Price */
+.pc-price{
+  display:flex; align-items:baseline; gap:6px; margin: 6px 0 14px;
+}
+.pc-price .amount{
+  font-size:2.2rem; font-weight:900; color:var(--fit-dark);
+}
+.pc-price .currency{
+  color:var(--fit-muted); font-weight:700;
+}
+
+/* List */
+.pc-list{ list-style:none; padding:0; margin:0 0 16px; }
+.pc-list li{ padding:6px 0; color:var(--fit-muted); }
+.pc-list li strong{ color:var(--fit-dark); }
+.muted{ color:#94A3B8; }
+
+/* CTA */
+.pc-cta{
+  display:block; text-align:center; width:100%;
+  background:var(--fit-cyan); color:#fff; text-decoration:none;
+  padding:12px 16px; border-radius:12px; font-weight:800;
+  box-shadow: 0 10px 24px rgba(0,191,233,.25);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.pc-cta:hover{ transform: translateY(-2px); box-shadow:0 14px 30px rgba(0,191,233,.35); }
+
+/* Small screens */
+@media (max-width: 576px){
+  .pc-price .amount{ font-size:1.9rem; }
+}
+
+
+
+
+
+/* Section 5 ( Footer) */
+
+:root{
+  --fit-cyan:#00BFE9;
+  --fit-cyan-dark:#009ec4;
+  --fit-dark:#0F172A;
+  --fit-muted:#64748B;
+  --ring:#E6EAF0;
+  --bg:#F8FAFC;
+}
+
+.site-footer{
+  background:#fff;
+  border-top:1px solid var(--ring);
+  padding-block:36px 18px;
+  color:var(--fit-dark);
+}
+
+.footer-inner{
+  max-width:1200px;
+  margin-inline:auto;
+  padding-inline:20px;
+  display:grid;
+  gap:28px;
+  grid-template-columns: 1fr;         /* موبايل: عمود واحد */
+}
+
+/* عناوين صغيرة موحدة */
+.footer-title{
+  margin:0 0 10px;
+  font-size:1.05rem;
+  font-weight:800;
+  color:var(--fit-dark);
+}
+
+/* عمود التواصل */
+.contact-col .footer-brand{
+  display:flex; align-items:center; gap:12px; margin-bottom:10px;
+}
+.footer-logo{
+  width:56px; height:56px; object-fit:contain;
+  border-radius:12px; border:1px solid var(--ring);
+}
+.footer-tag{ color:var(--fit-muted); margin:2px 0 0; }
+
+.contact-list{
+  list-style:none; margin:0; padding:0;
+  display:flex; flex-direction:column; gap:12px;
+}
+.contact-item{
+  display:flex; align-items:center; gap:12px;
+  text-decoration:none; color:var(--fit-dark); font-weight:700;
+}
+.contact-item:hover .label{ color:var(--fit-cyan); }
+
+/* الأيقونات بلون النادي */
+.icon-square{
+  width:40px; height:40px; border-radius:10px;
+  background:var(--fit-cyan);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 14px rgba(0,191,233,.25);
+  transition: transform .2s ease, background .2s ease;
+}
+.icon-square svg{ width:22px; height:22px; display:block; }
+.contact-item:hover .icon-square{ transform: translateY(-3px); background:var(--fit-cyan-dark); }
+
+/* الخرائط */
+.map-col .map-card{
+  width:100%;
+  aspect-ratio: 1 / 1;                /* مربّع */
+  border:1px solid var(--ring);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 8px 22px rgba(0,0,0,.06);
+  background:#fff;
+}
+.map-col .map-card iframe{
+  width:100%; height:100%; border:0; display:block;
+}
+
+/* شبكة للكبر */
+@media (min-width: 992px){
+  .footer-inner{
+    grid-template-columns: 350px 1fr 1fr; /* تواصل + خريطتين */
+    align-items:start;
+  }
+}
+
+/* الفوتر السفلي */
+.footer-bottom{
+  border-top:1px dashed var(--ring);
+  margin-top:22px;
+  padding:14px 20px;
+  text-align:center;
+  color:#475569;
+}
+
+
